@@ -6,3 +6,4 @@
 3. https://unspecialty.com/?srsltid=AU7gw4UthSIPZLHFWnPIO7_JxKdmLk8CkYyQE-jAtF6a_gjBh7A9ZohR
 
 11월16일 유튜브 영상 (테스트) https://youtu.be/vCc93vZvW94
+11월23일 유튜브 영상 (최종) https://youtube.com/shorts/JIP--wupZoM?feature=share
