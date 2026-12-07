@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C&amp;C — 한 잔의 여백</title>
+<style>
+  :root{
+    --bg:#f6f1ea;
+    --cream:#efe6d8;
+    --brown:#4a3728;
+    --accent:#a9774b;
+    --text:#2c2420;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;
+  }
+
+  /* ===== 상단 헤더 ===== */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 48px;transition:all .35s ease;
+  }
+  header.shrink{
+    padding:12px 48px;background:rgba(246,241,234,.85);
+    backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.06);
+  }
+  .logo{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--brown)}
+  nav a{
+    margin-left:28px;text-decoration:none;color:var(--text);
+    font-size:15px;font-weight:500;position:relative;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;
+    background:var(--accent);transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%}
+
+  /* ===== 히어로 ===== */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:0 20px;background:linear-gradient(180deg,var(--cream),var(--bg));
+  }
+  .hero .tag{letter-spacing:6px;font-size:14px;color:var(--accent);margin-bottom:22px}
+  .hero h1{font-size:clamp(38px,7vw,76px);font-weight:800;color:var(--brown);line-height:1.2}
+  .hero p{margin-top:24px;font-size:18px;max-width:560px;color:#5b4f45}
+  .btn{
+    margin-top:38px;display:inline-block;padding:15px 38px;border-radius:40px;
+    background:var(--brown);color:#fff;text-decoration:none;font-weight:600;
+    transition:transform .25s ease,background .25s ease;
+  }
+  .btn:hover{transform:translateY(-3px);background:var(--accent)}
+  .scroll-hint{margin-top:60px;font-size:13px;letter-spacing:3px;color:#9a8c7d;animation:bob 1.8s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ===== 섹션 공통 ===== */
+  section{padding:110px 24px}
+  .sec-head{text-align:center;margin-bottom:70px}
+  .sec-head .en{letter-spacing:5px;color:var(--accent);font-size:14px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);color:var(--brown);margin-top:12px;font-weight:800}
+
+  /* ===== 제품 ===== */
+  .products{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:120px}
+  .product{display:flex;align-items:center;gap:60px;flex-wrap:wrap}
+  .product:nth-child(even){flex-direction:row-reverse}
+  .product .img{flex:1 1 340px;text-align:center}
+  .product .img img{
+    width:100%;max-width:400px;transition:transform .5s ease;
+    filter:drop-shadow(0 20px 40px rgba(74,55,40,.12));
+  }
+  .product .img img:hover{transform:scale(1.05)}
+  .product .info{flex:1 1 340px}
+  .product .en{letter-spacing:4px;color:var(--accent);font-size:13px}
+  .product h3{font-size:32px;color:var(--brown);margin:8px 0 18px;font-weight:800}
+  .product p{font-size:17px;color:#5b4f45}
+  .notes{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+  .notes span{
+    padding:8px 16px;border:1px solid #d8c9b6;border-radius:30px;
+    font-size:14px;color:var(--brown);background:#fff;
+  }
+
+  /* ===== 영상 ===== */
+  .video-sec{background:var(--brown);color:#fff}
+  .video-sec .sec-head h2{color:#fff}
+  .video-sec .sec-head .en{color:#e0b588}
+  .video-wrap{
+    max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;
+    overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);background:#000;
+  }
+  .video-wrap video,.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+  .video-placeholder{
+    width:100%;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(135deg,#5a4433,#3a2b1e);color:#e9d8c4;text-align:center;
+  }
+  .video-placeholder .play{font-size:44px}
+  .video-note{text-align:center;margin-top:22px;font-size:14px;color:#d8c4ad}
+
+  /* ===== 푸터 ===== */
+  footer{background:#2c2017;color:#cbb9a4;text-align:center;padding:60px 20px;font-size:14px}
+  footer .logo{color:#fff;margin-bottom:10px}
+
+  /* ===== 스크롤 등장 이펙트 ===== */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.show{opacity:1;transform:translateY(0)}
+
+  @media(max-width:640px){
+    header{padding:16px 20px}nav a{margin-left:16px;font-size:13px}
+    .product{gap:30px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 헤더 -->
+<header id="topbar">
+  <div class="logo">C&amp;C</div>
+  <nav>
+    <a href="#handdrip">핸드드립</a>
+    <a href="#espresso">에스프레소</a>
+    <a href="#latte">라떼</a>
+    <a href="#video">영상</a>
+  </nav>
+</header>
+
+<!-- 히어로 -->
+<section class="hero">
+  <div class="tag reveal">SINCE THE FIRST SIP</div>
+  <h1 class="reveal">한 잔의 여백,<br>오늘의 커피</h1>
+  <p class="reveal">정성껏 내린 핸드드립부터 진한 에스프레소, 부드러운 라떼까지.<br>당신의 하루에 가장 알맞은 온도를 담았습니다.</p>
+  <a href="#handdrip" class="btn reveal">메뉴 둘러보기</a>
+  <div class="scroll-hint reveal">SCROLL ↓</div>
+</section>
+
+<!-- 제품 섹션 -->
+<section>
+  <div class="sec-head reveal">
+    <div class="en">OUR SIGNATURE</div>
+    <h2>세 가지, 각각의 완성</h2>
+  </div>
+
+  <div class="products">
+    <!-- 핸드드립 -->
+    <div class="product" id="handdrip">
+      <div class="img reveal"><img src="handdrip.png" alt="핸드드립 커피"></div>
+      <div class="info reveal">
+        <div class="en">HAND DRIP</div>
+        <h3>핸드드립</h3>
+        <p>물줄기 하나까지 손끝으로 조율한 시간. 산지의 개성을 그대로 살려, 한 방울씩 천천히 내린 가장 투명한 커피입니다.</p>
+        <div class="notes"><span>산미와 향의 균형</span><span>싱글 오리진</span><span>깔끔한 여운</span></div>
+      </div>
+    </div>
+
+    <!-- 에스프레소 -->
+    <div class="product" id="espresso">
+      <div class="img reveal"><img src="espresso.png" alt="에스프레소"></div>
+      <div class="info reveal">
+        <div class="en">ESPRESSO</div>
+        <h3>에스프레소</h3>
+        <p>단 30ml에 담아낸 가장 진한 응축. 황금빛 크레마 아래로 묵직한 바디와 긴 여운이 흐르는, 커피 본연의 한 잔입니다.</p>
+        <div class="notes"><span>진한 바디</span><span>황금 크레마</span><span>다크 초콜릿 노트</span></div>
+      </div>
+    </div>
+
+    <!-- 라떼 -->
+    <div class="product" id="latte">
+      <div class="img reveal"><img src="latte.png" alt="카페라떼"></div>
+      <div class="info reveal">
+        <div class="en">CAFE LATTE</div>
+        <h3>라떼</h3>
+        <p>결 고운 스팀 밀크와 에스프레소가 포개지는 순간. 벨벳처럼 부드럽고 따뜻하게, 하루 중 가장 편안한 쉼을 건넵니다.</p>
+        <div class="notes"><span>벨벳 폼</span><span>고소한 우유</span><span>부드러운 밸런스</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 영상 섹션 -->
+<section class="video-sec" id="video">
+  <div class="sec-head reveal">
+    <div class="en">WATCH</div>
+    <h2>한 잔이 완성되기까지</h2>
+  </div>
+
+  <div class="video-wrap reveal">
+
+    
+
+       <video controls preload="metadata" poster="">
+      <source src="coffee.mp4" type="video/mp4">
+      브라우저가 video 태그를 지원하지 않습니다.
+    </video>
+  
+
+       
+  </div>
+  <div class="video-note"></div>
+</section>
+
+<!-- 푸터 -->
+<footer>
+  <div class="logo">C&amp;C</div>
+  <div>한 잔의 여백 · 오늘의 커피</div>
+  <div style="margin-top:10px">© 2026 C&amp;C. All rights reserved.</div>
+</footer>
+
+<script>
+  // 헤더 축소
+  const bar = document.getElementById('topbar');
+  window.addEventListener('scroll', () => {
+    bar.classList.toggle('shrink', window.scrollY > 40);
+  });
+
+  // 스크롤 등장 이펙트 (순차 딜레이)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.d || 0) + 'ms';
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.dataset.d = (i % 4) * 120;   // 같은 구역 요소에 약간씩 시차
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
